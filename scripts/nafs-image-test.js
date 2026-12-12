@@ -1,0 +1,28 @@
+'use strict';
+/* اختبار «بطاقة نافس المصوَّرة»: لا قيمة تُخمَّن، الفارغ «غير متاح» لا صفر، وما يُدخله المستخدم هو وحده ما يدخل التحليل. */
+const path = require('path'); const root = path.join(__dirname, '..', 'app', 'js');
+global.NafsExtract = require(path.join(root, 'nafs-extract.js'));
+const NafsAnalysis = require(path.join(root, 'nafs-analysis.js'));
+const NafsImage = require(path.join(root, 'nafs-image.js'));
+let pass = 0, fail = 0; const ok = (c, m) => { if (c) { pass++; console.log('  ✔ ' + m); } else { fail++; console.log('  ✘ ' + m); } };
+const form = NafsImage.emptyForm(); form.school.code = 'S-1'; form.school.enrolled = '36'; form.school.tested = '29'; form.subjects.reading = false; form.subjects.science = false;
+ok(NafsImage.formProblem(form) === '', 'نموذج سليم بلا مشكلة');
+ok(/أكبر/.test(NafsImage.formProblem(Object.assign({}, form, { school: Object.assign({}, form.school, { tested: '40' }) }))), 'مختبرون > مسجلين ← رفض');
+ok(NafsImage.formProblem(Object.assign({}, form, { subjects: { math: false, reading: false, science: false } })) !== '', 'بلا مادة ← رفض');
+const card = NafsImage.buildCard(form);
+ok(card.ok && card.imageMode && card.register.length > 0, 'بطاقة هيكلية صالحة');
+ok(card.register.every((e) => e.value === null && e.status === 'missing' && e.source === 'image'), 'كل القيم فارغة وغير متاحة (لا تخمين)');
+ok(new Set(card.register.map((e) => e.id)).size === card.register.length, 'لا معرّفات مكررة');
+let A = NafsAnalysis.build({ card, reviews: {} });
+ok(A.ok && A.imageMode === true, 'التحليل يُبنى ويعلّم imageMode');
+ok(A.overall.prof['2026'] === null && A.subjects.find((s) => s.id === 'math').current.prof === null, 'القيمة غير المُدخلة null لا صفر');
+const rv = { 'math.prof.school.2026': { action: 'correct', value: 24.1, baseValue: null, note: 'x', at: 'now' } };
+A = NafsAnalysis.build({ card, reviews: rv });
+const m = A.subjects.find((s) => s.id === 'math');
+ok(m.current.prof === 24.1, 'القيمة المُدخلة تدخل التحليل');
+const e = A.register.find((x) => x.id === 'math.prof.school.2026');
+ok(e.status === 'verified' && e.reviewed, 'القيمة المُدخلة موسومة «راجعها المستخدم»');
+ok(A.register.filter((x) => x.status === 'verified').length === 1, 'لا قيمة أخرى صارت موثّقة');
+ok(NafsAnalysis.staleReviews(rv, card.register).length === 0, 'المراجعات اليدوية لا تُسقط عند إعادة بناء البطاقة نفسها');
+ok(NafsImage.limits({ metric: 'avg' })[1] === 1000 && NafsImage.limits({ metric: 'prof' })[1] === 100, 'حدود الإدخال');
+console.log(`\nنجح ${pass} · فشل ${fail}`); process.exit(fail ? 1 : 0);

@@ -1,0 +1,50 @@
+/* ميزة «تحليل بطاقة القدرات والتحصيلي» — أنماط مستقلة (بادئة gat- فقط؛ لا تمسّ أي صنف آخر) */
+.gat-view{min-width:0;max-width:100%}
+.gat-page{max-width:880px;margin:0 auto}
+.gat-hero{background:linear-gradient(135deg,#0b2a4a,#0d6f69);color:#fff;border-radius:16px;padding:18px 22px;margin-bottom:14px}.gat-hero h2{margin:0 0 6px;font-size:1.25rem}.gat-hero p{margin:0;font-size:.82rem;line-height:1.9;opacity:.92}
+.gat-src{font-size:.78rem;color:#5d6b7e;margin:6px 0 10px}.gat-src b{color:#0b2a4a;word-break:break-all}
+.gat-drop{border:2px dashed #b8c7dc;border-radius:12px;background:#fafcff;padding:36px 20px;margin-bottom:12px;text-align:center;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;transition:all .2s}
+.gat-drop:hover,.gat-drop.over,.gat-drop:focus-visible{border-color:#0d9488;background:#f1fbfa;outline:none}.gat-drop.compact{padding:12px}.gat-drop.compact .ic{font-size:1.4rem}.gat-drop .ic{font-size:2.2rem}.gat-drop b{font-size:1rem;color:#0b2a4a}.gat-drop small{color:#5d6b7e}
+.gat-msg{border-radius:10px;padding:10px 14px;margin-bottom:12px;font-size:.84rem;line-height:1.8}.gat-msg.err{background:#fdeceb;border:1px solid #f3b4ae;color:#8a1f17}.gat-msg.info{background:#eef5fc;border:1px solid #bcd3ec;color:#0a3f7a}.gat-msg.ok{background:#e9f7ef;border:1px solid #a9dcbf;color:#05603a}
+.gat-loading{text-align:center;padding:24px 8px}.gat-loading h3{margin:10px 0 2px;color:#0b2a4a}.gat-loading p{margin:0 0 10px;color:#5d6b7e;font-size:.8rem;word-break:break-all}.gat-loading small{display:block;margin-top:6px;color:#5d6b7e}
+.gat-loading .spin{width:34px;height:34px;border:4px solid #dbe5ef;border-top-color:#0d9488;border-radius:50%;margin:0 auto;animation:gatspin .9s linear infinite}@keyframes gatspin{to{transform:rotate(360deg)}}
+.gat-loading .nf-prog{height:8px;border-radius:6px;background:#e4eaf3;overflow:hidden}.gat-loading .nf-prog>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#0b2a4a,#0d9488);transition:width .2s}
+.gat-school{display:flex;flex-direction:column;gap:2px;margin-bottom:10px}.gat-school b{font-size:1rem;color:#0b2a4a}.gat-school span{font-size:.76rem;color:#5d6b7e}
+.gat-test{background:#fff;border:1px solid #d9e1ec;border-radius:12px;padding:12px 14px;margin-bottom:12px}.gat-test h4{margin:0 0 8px;font-size:.92rem;color:#0b2a4a}.gat-test h4 small{color:#5d6b7e;font-weight:400}
+.gat-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}@media(max-width:620px){.gat-kpis{grid-template-columns:repeat(2,1fr)}}
+.gat-kpi{border:1px solid #d9e1ec;border-top:3px solid #0d9488;border-radius:10px;padding:8px 10px;min-width:0}.gat-kpi span{display:block;font-size:.7rem;color:#5d6b7e}.gat-kpi b{display:block;font-size:1.3rem;color:#0b2a4a;margin:1px 0}.gat-kpi small{font-size:.68rem;color:#5d6b7e}
+.gat-up{color:#0a5c5b}.gat-dn{color:#9a5b00}.gat-eq{color:#5d6b7e}
+.gat-stack{display:flex;direction:rtl;height:30px;border-radius:6px;overflow:hidden}.gat-stack i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:.74rem;font-weight:800;border-inline-end:1.5px solid #fff;min-width:0}
+.lv-high{background:#0e7c7b;color:#fff}.lv-medium{background:#7cc1bc;color:#0b2a4a}.lv-low{background:#e7bb6a;color:#0b2a4a}.lv-veryLow{background:#b8661a;color:#fff}
+.gat-lg{display:flex;gap:12px;flex-wrap:wrap;font-size:.72rem;margin-top:6px}.gat-lg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-inline-end:5px;vertical-align:-1px}
+.gat-note{font-size:.72rem;color:#5d6b7e;margin:8px 0 0;line-height:1.8}.gat-warn{background:#fff8eb;border:1px solid #f0c27b;border-radius:10px;padding:8px 12px;font-size:.78rem;margin-bottom:10px}
+.gat-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.gat-acts .an-btn{padding:9px 16px;font-weight:700}
+.gat-exp{min-height:1.4em;margin-top:8px;font-size:.8rem}.gat-exp.info{color:#0a3f7a}.gat-exp.busy{color:#0a4b8f}.gat-exp.ok{color:#05603a}.gat-exp.err{color:#8a1f17}
+/* شريط التنزيل العلوي */
+.gat-exportbar{margin:0 0 14px;padding:14px;background:linear-gradient(135deg,#f4f8fc,#eef7f6);border:1px solid #d3e0ee;border-radius:14px}
+.gat-exp-btns{display:flex;flex-wrap:wrap;gap:14px}
+.gat-exp-btn{flex:1 1 220px;min-height:60px;display:flex;align-items:center;justify-content:center;gap:12px;padding:12px 22px;border:0;border-radius:12px;color:#fff;font-family:inherit;font-size:1.15rem;font-weight:800;cursor:pointer;box-shadow:0 3px 10px rgba(11,42,74,.18);transition:transform .15s,box-shadow .15s,filter .15s}
+.gat-exp-btn.view{background:linear-gradient(135deg,#475569,#334155)}.gat-exp-btn.word{background:linear-gradient(135deg,#0b2a4a,#1d5fa8)}.gat-exp-btn.pdf{background:linear-gradient(135deg,#0d6f69,#0d9488)}
+.gat-exp-btn .ic{display:inline-flex;align-items:center;justify-content:center;min-width:42px;height:34px;padding:0 8px;border-radius:8px;background:#fff;font-size:.9rem;font-weight:900}
+.gat-exp-btn.word .ic{color:#1d5fa8}.gat-exp-btn.view .ic{color:#334155}.gat-exp-btn.pdf .ic{color:#c0392b}
+.gat-exp-btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 7px 16px rgba(11,42,74,.26);filter:brightness(1.06)}
+.gat-exp-btn:active:not(:disabled){transform:translateY(0);box-shadow:0 2px 5px rgba(11,42,74,.2);filter:brightness(.95)}
+.gat-exp-btn:focus-visible{outline:3px solid #f0b429;outline-offset:2px}
+.gat-exp-btn:disabled{opacity:.55;cursor:default;box-shadow:none}
+.gat-exp-btn.is-busy:disabled{opacity:.95}
+.gat-exportbar .gat-exp{margin-top:8px}.gat-exportbar .gat-exp:empty{display:none}
+@media(max-width:560px){.gat-exp-btn{flex-basis:100%;font-size:1.05rem}}
+
+/* حالة التحميل داخل الزر (مؤشر الماوس يبقى طبيعيًا) */
+.gat-spin{display:inline-block;width:20px;height:20px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:gatspin .8s linear infinite}
+.gat-exp-btn{cursor:pointer}.gat-exp-btn *,.an-rep-b *{cursor:inherit}
+.gat-exp-btn:disabled,.an-rep-b:disabled{cursor:default}
+/* مجموعة إدارة البطاقة */
+.gat-manage{margin:0 0 14px;padding:12px 14px;background:#fff;border:1px solid #d9e1ec;border-radius:12px}
+.gat-manage-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}.gat-manage-h b{color:#0b2a4a;font-size:.9rem}.gat-manage-h span{font-size:.74rem;color:#5d6b7e;word-break:break-all}
+.gat-manage .gat-acts .an-btn:disabled{cursor:default}
+.gat-pending{margin:0 0 14px;padding:12px 14px;background:#fff8eb;border:1px solid #f0c27b;border-radius:12px;font-size:.82rem;line-height:1.9}
+/* المعاينة داخل البرنامج */
+.gat-prev{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;background:rgba(11,42,74,.72)}
+.gat-prev-bar{display:flex;align-items:center;gap:10px;background:#fff;padding:10px 16px;border-bottom:1px solid #dbe5f1;flex-wrap:wrap}.gat-prev-bar .grow{flex:1}
+.gat-prev-frame{flex:1;width:100%;border:0;background:#e9edf2}

@@ -1,0 +1,106 @@
+{
+ "cases": {
+  "gov-pm": {
+   "label": "الابتدائي ـ متوسط ـ حكومي",
+   "docxPlans": 46,
+   "pdfPlanBlocks": 46,
+   "pdfPages": 66,
+   "summaryIndicatorRows": 46,
+   "summaryDistinctCodes": 46,
+   "docxPlansMaxMissingRatioInOwnPdf": 0.102,
+   "docxPlansNotFoundInOwnPdf": [],
+   "pdfOnlyPlans": []
+  },
+  "priv-pm": {
+   "label": "الابتدائي ـ متوسط ـ أهلي",
+   "docxPlans": 49,
+   "pdfPlanBlocks": 49,
+   "pdfPages": 69,
+   "summaryIndicatorRows": 49,
+   "summaryDistinctCodes": 49,
+   "docxPlansMaxMissingRatioInOwnPdf": 0.102,
+   "docxPlansNotFoundInOwnPdf": [],
+   "pdfOnlyPlans": []
+  },
+  "gov-sec": {
+   "label": "ثانوي ـ حكومي",
+   "docxPlans": 49,
+   "pdfPlanBlocks": 51,
+   "pdfPages": 71,
+   "summaryIndicatorRows": 45,
+   "summaryDistinctCodes": 45,
+   "docxPlansMaxMissingRatioInOwnPdf": 0.102,
+   "docxPlansNotFoundInOwnPdf": [],
+   "pdfOnlyPlans": [
+    {
+     "text": "يحقق المتعلمون نتائج متقدمة في الاختبارات التحصيلية للمرحلة الثانوية.",
+     "codeInOtherSource": "3-1-1-1",
+     "foundInCase": "priv-sec",
+     "missingWordRatio": 0.016
+    },
+    {
+     "text": "يحقق المتعلمون نتائج متقدمة في اختبارات القدرات العامة للمرحلة الثانوية.",
+     "codeInOtherSource": "3-1-1-2",
+     "foundInCase": "priv-sec",
+     "missingWordRatio": 0.02
+    }
+   ]
+  },
+  "priv-sec": {
+   "label": "ثانوي ـ أهلي",
+   "docxPlans": 48,
+   "pdfPlanBlocks": 48,
+   "pdfPages": 68,
+   "summaryIndicatorRows": 54,
+   "summaryDistinctCodes": 52,
+   "docxPlansMaxMissingRatioInOwnPdf": 0.102,
+   "docxPlansNotFoundInOwnPdf": [],
+   "pdfOnlyPlans": []
+  }
+ },
+ "defects": [
+  {
+   "case": "gov-pm",
+   "kind": "BAD_CODE_IN_HEADER",
+   "codeInSource": "-1-1-5",
+   "text": "تنفذ المدرسة أنشطة تعلم تطبيقية ترتبط بحياة المتعلمين."
+  },
+  {
+   "case": "gov-pm",
+   "kind": "BAD_CODE_IN_HEADER",
+   "codeInSource": "33-1-1-1",
+   "text": "يحقق المتعلمون نتائج مرتفعة في مجال القراءة وفقًا للاختبارات الوطنية."
+  },
+  {
+   "case": "priv-pm",
+   "kind": "BAD_CODE_IN_HEADER",
+   "codeInSource": "-1-1-5",
+   "text": "تنفذ المدرسة أنشطة تعلم تطبيقية ترتبط بحياة المتعلمين."
+  },
+  {
+   "case": "priv-pm",
+   "kind": "BAD_CODE_IN_HEADER",
+   "codeInSource": "33-1-1-1",
+   "text": "يحقق المتعلمون نتائج مرتفعة في مجال القراءة وفقًا للاختبارات الوطنية."
+  },
+  {
+   "case": "gov-sec",
+   "kind": "BAD_CODE_IN_HEADER",
+   "codeInSource": "-1-1-5",
+   "text": "تنفذ المدرسة أنشطة تعلم تطبيقية ترتبط بحياة المتعلمين."
+  },
+  {
+   "case": "gov-sec",
+   "kind": "BAD_CODE_IN_HEADER",
+   "codeInSource": "33-1-1-1",
+   "text": "يحقق المتعلمون نتائج مرتفعة في مجال القراءة وفقًا للاختبارات الوطنية."
+  },
+  {
+   "case": "priv-sec",
+   "kind": "BAD_CODE_IN_HEADER",
+   "codeInSource": "-1-1-5",
+   "text": "تنفذ المدرسة أنشطة تعلم تطبيقية ترتبط بحياة المتعلمين."
+  }
+ ],
+ "note": "الدرجات في الملفات المرجعية عيّنة؛ لم تُنقل إلى الـ fixtures."
+}

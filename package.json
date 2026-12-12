@@ -1,0 +1,163 @@
+{
+  "name": "school-accreditation-system",
+  "productName": "نظام التقويم والاعتماد المدرسي",
+  "version": "1.0.0",
+  "description": "نظام سطح مكتب لإدارة التقويم والاعتماد المدرسي وأدلة الشواهد",
+  "author": "Your Company Name",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "electron/main/main.js",
+  "homepage": "./",
+  "scripts": {
+    "start": "cross-env NODE_ENV=development electron .",
+    "dev": "cross-env NODE_ENV=development electron . --dev",
+    "verify:server": "node scripts/smoke-test.js",
+    "verify:viewer": "node scripts/viewer-integration-test.js",
+    "verify:part2": "node scripts/part2-integration-test.js",
+    "verify:pdf-render-order": "node scripts/pdf-render-order-test.js",
+    "verify:file-support-policy": "node scripts/file-support-policy-test.js",
+    "verify:evidence-intake": "node scripts/evidence-intake-test.js",
+    "verify:viewer-lifecycle": "node scripts/viewer-lifecycle-test.js",
+    "verify:all": "npm run verify:server && npm run verify:viewer && npm run verify:part2 && npm run verify:pdf-render-order && npm run verify:file-support-policy && npm run verify:evidence-intake && npm run verify:viewer-lifecycle && npm run verify:part2-remaining && npm run verify:completion && npm run verify:license && npm run verify:license-shutdown && npm run verify:license-periodic && npm run verify:license-policy && npm run verify:license-push && npm run verify:license-upgrade && npm run verify:evaluation && npm run verify:report-analyzer && npm run verify:analysis-export && npm run verify:targets-guide && npm run verify:guide-coverage && npm run verify:nafs-extract && npm run verify:nafs-analysis && npm run verify:nafs-api && npm run verify:nafs-report && npm run verify:nafs-visual && npm run verify:plans && npm run verify:plans-reference && npm run verify:ui-plans-pdf && npm run verify:ui-plans-stage && npm run verify:ui-plans-export && npm run verify:report-style && npm run verify:ui-layout-viewer && npm run verify:office-safety && npm run verify:ui-compat && npm run verify:nafs-cards && npm run verify:report-text-analyzer",
+    "verify:part2-remaining": "node scripts/part2-remaining-test.js",
+    "verify:evaluation": "node scripts/evaluation-api-test.js",
+    "verify:report-analyzer": "node scripts/report-analyzer-test.js",
+    "verify:analysis-export": "node scripts/analysis-export-test.js",
+    "verify:pptx-integrity": "node scripts/pptx-integrity-test.js",
+    "verify:targets-guide": "node scripts/targets-guide-test.js",
+    "verify:guide-coverage": "node scripts/evidence-guide-coverage-test.js",
+    "verify:ui-targets-guide": "node scripts/ui-targets-guide-e2e.js",
+    "verify:ui-lead-deck": "node scripts/ui-lead-deck-e2e.js",
+    "verify:completion": "node scripts/completion-engine-test.js",
+    "verify:license": "node scripts/license-service-test.js",
+    "verify:license-shutdown": "node scripts/license-shutdown-test.js",
+    "verify:license-periodic": "node scripts/license-periodic-validation-test.js",
+    "verify:license-policy": "node scripts/license-policy-test.js",
+    "verify:license-push": "node scripts/license-push-test.js",
+    "verify:license-upgrade": "node scripts/license-upgrade-test.js",
+    "lint": "echo \"(no linter configured)\"",
+    "pack": "electron-builder --dir",
+    "build": "electron-builder --win",
+    "build:portable": "electron-builder --win portable",
+    "dist": "npm run build",
+    "postinstall": "electron-builder install-app-deps",
+    "verify:ui-reanalysis": "node scripts/ui-reanalysis-e2e.js",
+    "verify:self-report": "node scripts/self-report-test.js",
+    "verify:ui-self-report": "node scripts/ui-self-report-e2e.js",
+    "verify:self-report-html": "node scripts/self-report-html-test.js",
+    "verify:pdf-handler": "node scripts/pdf-handler-test.js",
+    "verify:ui-self-report-pdf": "node scripts/ui-self-report-pdf-e2e.js",
+    "verify:ui-sections": "node scripts/ui-sections-e2e.js",
+    "verify:records-guide": "node scripts/records-guide-test.js",
+    "verify:nafs-extract": "node scripts/nafs-extract-test.js",
+    "verify:nafs-analysis": "node scripts/nafs-analysis-test.js",
+    "verify:nafs-api": "node scripts/nafs-api-test.js",
+    "verify:ui-nafs": "node scripts/ui-nafs-e2e.js",
+    "verify:ui-analysis-top": "node scripts/ui-analysis-top-e2e.js",
+    "verify:nafs-report": "node scripts/nafs-report-test.js",
+    "verify:nafs-visual": "node scripts/nafs-visual-test.js",
+    "verify:plans": "node scripts/improvement-plans-test.js",
+    "verify:ui-plans": "node scripts/ui-improvement-plans-e2e.js",
+    "verify:ui-plans-pdf": "node scripts/ui-plans-pdf-e2e.js",
+    "verify:ui-plans-stage": "node scripts/ui-plans-stage-e2e.js",
+    "verify:plans-reference": "node scripts/improvement-plans-reference-test.js",
+    "verify:ui-plans-export": "node scripts/ui-plans-export-e2e.js",
+    "verify:plans-ecse": "node scripts/improvement-plans-ecse-test.js",
+    "verify:ui-plans-ecse": "node scripts/ui-plans-ecse-e2e.js",
+    "verify:report-style": "node scripts/report-style-test.js",
+    "verify:office-safety": "node scripts/office-export-safety-test.js",
+    "verify:ui-compat": "node scripts/ui-compat-e2e.js",
+    "verify:ui-layout-viewer": "node scripts/ui-layout-viewer-e2e.js",
+    "verify:ui-phase1": "node scripts/ui-phase1-e2e.js",
+    "verify:ui-pptx-media": "node scripts/ui-pptx-media-e2e.js",
+    "verify:evidence-index": "node scripts/evidence-index-test.js",
+    "bench:phase2": "node scripts/perf-phase2-bench.js",
+    "verify:ui-phase3": "node scripts/ui-phase3-e2e.js",
+    "bench:phase3": "node scripts/perf-phase3-bench.js",
+    "verify:ui-phase4": "node scripts/ui-phase4-e2e.js",
+    "bench:phase4": "node scripts/perf-phase4-bench.js",
+    "verify:nafs-cards": "node scripts/nafs-cards-test.js",
+    "verify:report-text-analyzer": "node scripts/report-text-analyzer-test.js",
+    "verify:ui-external-report": "node scripts/ui-external-report-e2e.js",
+    "verify:sections-parity": "node scripts/sections-parity-test.js"
+  },
+  "dependencies": {
+    "archiver": "^7.0.1",
+    "chokidar": "^3.6.0",
+    "electron-log": "^5.1.7",
+    "electron-window-state": "^5.0.3",
+    "express": "^4.19.2",
+    "multer": "^2.2.0"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "devDependencies": {
+    "cross-env": "^7.0.3",
+    "electron": "^43.3.0",
+    "electron-builder": "^26.15.3",
+    "pptxgenjs": "^3.12.0"
+  },
+  "build": {
+    "appId": "com.yourcompany.school-accreditation",
+    "productName": "نظام التقويم والاعتماد المدرسي",
+    "copyright": "Copyright © 2026",
+    "asar": true,
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "electron/**/*",
+      "server/**/*",
+      "app/**/*",
+      "splash/**/*",
+      "package.json",
+      "!**/*.map"
+    ],
+    "extraResources": [
+      {
+        "from": "resources/evidence-template",
+        "to": "evidence-template",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "${productName}-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "school system",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico",
+      "allowElevation": false,
+      "deleteAppDataOnUninstall": false,
+      "include": "build/installer.nsh"
+    },
+    "portable": {
+      "artifactName": "${productName}-Portable-${version}.${ext}"
+    }
+  }
+}

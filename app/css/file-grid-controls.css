@@ -1,0 +1,52 @@
+/* ════════════════════════════════════════════════════════════
+   FILE GRID CONTROLS — Search / Sort / Filter — Part 2 remainder
+   Additive stylesheet, reuses existing app CSS variables.
+   ════════════════════════════════════════════════════════════ */
+
+.fgc-toolbar{ margin:0 0 10px; }
+.fgc-row{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px; }
+.fgc-search{
+  flex:1 1 260px; background:var(--card); border:1px solid var(--bdr); border-radius:8px;
+  padding:7px 12px; font-family:'Tajawal',sans-serif; font-size:.78rem; color:var(--text); outline:none;
+}
+.fgc-search:focus{ border-color:var(--primary); }
+.fgc-select{
+  background:var(--card); border:1px solid var(--bdr); border-radius:8px; padding:6px 10px;
+  font-family:'Tajawal',sans-serif; font-size:.76rem; color:var(--text);
+}
+.fgc-dir-btn{
+  background:var(--surf); border:1px solid var(--bdr); border-radius:8px; padding:6px 12px;
+  font-family:'Tajawal',sans-serif; font-size:.74rem; font-weight:700; color:var(--text); cursor:pointer; white-space:nowrap;
+}
+.fgc-dir-btn:hover{ background:var(--card); }
+.fgc-result-count{ font-size:.72rem; color:var(--muted); font-weight:700; white-space:nowrap; margin-inline-start:auto; }
+
+.fgc-chips{ display:flex; gap:6px; flex-wrap:wrap; }
+.fgc-chip{
+  background:var(--card); border:1px solid var(--bdr); border-radius:20px; padding:4px 12px;
+  font-size:.7rem; font-weight:700; font-family:'Tajawal',sans-serif; color:var(--text); cursor:pointer;
+  transition:background .12s, color .12s, border-color .12s;
+}
+.fgc-chip:hover{ border-color:var(--primary); }
+.fgc-chip.active{ background:var(--primary); border-color:var(--primary); color:#fff; }
+
+.fgc-chip-n{ display:inline-block; min-width:18px; padding:0 5px; margin-inline-start:3px; border-radius:10px; background:rgba(0,0,0,.08); font-size:.64rem; text-align:center; }
+.fgc-chip.active .fgc-chip-n{ background:rgba(255,255,255,.25); }
+.fgc-hint{ font-size:.7rem; color:var(--muted); margin:6px 0 0; }
+/* الترتيب اليدوي */
+.fgc-grid .file-card{ user-select:none; -webkit-user-select:none; }
+.file-card.fgc-placeholder{ opacity:.35; outline:2px dashed var(--primary); outline-offset:-2px; }
+.file-card.fgc-ghost{ position:fixed; z-index:99999; margin:0; pointer-events:none; opacity:.92; transform:scale(1.05) rotate(-1.5deg); box-shadow:0 10px 28px rgba(0,0,0,.28); cursor:grabbing; transition:none; }
+body.fgc-dragging-body{ cursor:grabbing; user-select:none; -webkit-user-select:none; }
+body.fgc-dragging-body *{ cursor:grabbing !important; }
+
+/* ── المجلدات داخل المؤشر ── */
+.fgc-crumbs{ display:flex; align-items:center; flex-wrap:wrap; gap:4px; margin:0 0 8px; font-size:.78rem; }
+.fgc-crumb{ border:1px solid var(--bdr); background:#fff; border-radius:14px; padding:3px 11px; cursor:pointer; font-family:inherit; font-size:.76rem; font-weight:700; color:var(--text); max-width:240px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.fgc-crumb:hover{ border-color:var(--primary); }
+.fgc-crumb.current{ background:var(--primary); border-color:var(--primary); color:#fff; cursor:default; }
+.fgc-crumb-sep{ color:var(--muted); font-weight:800; }
+.file-card.fgc-folder-card{ background:linear-gradient(180deg,#fffbea,#fff6d6); border-color:#f0dc8a; }
+.file-card.fgc-folder-card:hover{ border-color:#e0b92b; }
+.fgc-folder-icon{ font-size:2.2rem !important; background:transparent !important; }
+.fgc-path{ font-size:.62rem; color:var(--muted); margin:1px 0 2px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; direction:ltr; text-align:center; }
